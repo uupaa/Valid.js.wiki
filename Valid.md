@@ -50,32 +50,38 @@ theFunction は渡された引数に問題があるかどうかをチェック�
 
 ```js
 // 元のナイーブなコード
-function theFunction(param,      // @arg Object: { source, target }
-                                 //     param.source - String:
+function theFunction(param,      // @arg Object: { type, target }
+                                 //     param.type - String: "DOM" or "SVG" or "CSS"
                                  //     param.target - String(= ""):
-                     callback) { // @arg Function(= null): callback(param.source:String, param.target:String = ""):void
+                     callback) { // @arg Function(= null): callback(param.type:String, param.target:String = ""):void
     theFunction2(para, callback);
 }
 function theFunction2(param, callback) {
-    callback(param.source, param.target); // callback が null な場合はここで例外が発生します
+    callback(param.type, param.target); // callback が null な場合はここで例外が発生します
 }
 ```
 
 このような脆弱でナイーブなコードを、より頑強でソリッドなコードにするのが Valid.js です。
 
-以下のようにすることで、型のチェック, 値のチェック, Object の key をバリデーションが行えます。
+以下のようにすることで、型のチェック, 値のチェック, param keys のバリデーションが行えます。
 
 ```js
 // ソリッドなコード
-function theFunction(param,      // @arg Object: { source, target }
-                                 //     param.source - String:
+function theFunction(param,      // @arg Object: { type, target }
+                                 //     param.type - String: "DOM" or "SVG" or "CSS"
                                  //     param.target - String(= ""):
-                     callback) { // @arg Function(= null): callback(param.source:String, param.target:String = ""):void
+                     callback) { // @arg Function(= null): callback(param.type:String, param.target:String = ""):void
 //{@assert
-    // param が Object型 で, param の key は source と target 以外にありえない事をチェックしています。
+    // param が Object型 で、param の key は source と target 以外にありえない事をチェックしています。
     // 問題がある場合は、_if(...) により、theFunction のコードをコンソールにダンプし、例外を上げます。
     _if(!Valid.type(param, "Object", "source,target"), theFunction, "param");
     
+    // param.type が String型 で、 "DOM", "SVG", "CSS" のどれかな事をチェックしています
+    _if(!Valid.type(param.type, "String") || !/^(DOM|SVG|CSS)$/.test(param.type)), theFunction, "param.type");
+
+    // param.target が String型または省略可能な事をチェックしています
+    _if(!Valid.type(param.target, "String/omit"), theFunction, "param.target");
+
     // callback が Function型で省略可能な事をチェックしています
     _if(!Valid.type(callback, "Function/omit"), theFunction, "callback");
 //}@assert
