@@ -76,7 +76,7 @@ function theFunction(param,      // @arg Object: { type, target }
 //{@assert
     // param が Object型 で、param の key は source と target 以外にありえない事をチェックしています。
     // 問題がある場合は、_if(...) により、theFunction のコードをコンソールにダンプし、例外を上げます。
-    _if(!Valid.type(param, "Object", "source,target"), theFunction, "param");
+    _if(!Valid.type(param, "Object", "type,target"), theFunction, "param");
     
     // param.type が String型 で、 "DOM", "SVG", "CSS" のどれかな事をチェックしています
     _if(!Valid.type(param.type, "String") || !/^(DOM|SVG|CSS)$/.test(param.type), theFunction, "param.type");
@@ -101,9 +101,7 @@ function _if(value, fn, hint) {
         var message = fn.name + "(" + hint + ")";
 
         console.error(Valid.stack(message));
-        if (global["Help"]) {
-            global["Help"](fn, hint);
-        }
+        Help(fn, hint);
         throw new Error(message);
     }
 }
@@ -111,10 +109,16 @@ function _if(value, fn, hint) {
 ```
 
 ```js
-theFunction({ type: "Canvas", target: "..." }, function(type, target) {
-    
-});
+theFunction({ type: "Canvas", target: "..." }, function(type, target) { });
 ```
+
+上記のコードを実行するとこうなります。
+
+param.type に "Canvas" は指定できないため、Assertion が機能し、例外が発生しています。  
+また、param.type に問題があることをハイライトでわかりやすく表示しています。
+
+![](http://gyazo.com/33872686391e379c1f010a799ae8af34.png)
+
 
 ## Valid.type
 
