@@ -112,10 +112,9 @@ function _if(value, fn, hint) {
 theFunction({ type: "Canvas", target: "..." }, function(type, target) { });
 ```
 
-上記のコードを実行するとこうなります。
-
-param.type に "Canvas" は指定できないため、Assertion が機能し、例外が発生しています。  
-また、param.type に問題があることをハイライトでわかりやすく表示しています。
+上記の誤った( type: "Canvas" )のコードを指定すると、Valid.js が機能する様子を確認することができます。  
+Assertion が発動すると、DevTools のコンソールに theFunction の内容がダンプされ、
+問題が param.type にあることをハイライトのヒントで表示しています。
 
 ![](http://gyazo.com/33872686391e379c1f010a799ae8af34.png)
 
