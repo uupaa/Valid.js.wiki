@@ -90,8 +90,68 @@ function _if(value, fn, hint) {
 
 ## Valid.type
 
-Valid.type(value:Any, types:String, validate:String/JSON = null):Boolean は、value の型が types な事を確認します。
+Valid.type(value:Any, types:String, validate:String/JSON = null):Boolean は、value の型が types のいずれかと一致する場合は true を返し、全て一致しない場合は false を返します。
 
+types には value が取りうる型名を複数指定可能です。その場合は "Object/Function" のようにスラッシュ(/)区切りで指定します。
+
+```js
+Valid.type(123, "String");          // -> false
+Valid.type(null, "null/undefined"); // -> true
+```
+
+value が types のいずれかのベースクラスと型が一致するかどうかも比較できます。
+
+```js
+Valid.type(new TypeError(), "TypeError"); // -> true
+Valid.type(new Error(), "TypeError"); // -> false (これは false になります)
+Valid.type(new TypeError(), "Error"); // -> true (TypeError は Error から派生しているため true になります)
+```
+
+もちろん、ユーザが定義したクラスとインスタンスも指定できます。
+
+```js
+function MyClass() { }
+
+var myclass = new MyClass();
+
+Valid.type(myclass, "MyClass"); // -> true
+```
+
+types には、通常の型名の他に、特殊な型名も指定できます。
+
+| types   |         |
+|---------|---------|
+| "omit"  | "null/undefined" と同じです。引数が省略可能な場合に指定します |
+| "integer" | 小数点以下を持たない数値なら true になります |
+| "json"    | value が JSON Object で、バリデーションを行う場合に指定します |
+| "typedarray" | value が TypedArray 型なら true になります |
+ 
+
+types に "Object" を指定し、第三引数の validate に key名を列挙すると、未知の key が指定されている場合に false を返すようになります。  
+複数のkeyをチェックする場合はカンマ(,)で連結します。
+
+```js
+var object = {
+        "foo": 1,
+        "bar": 2,
+        "buz": 3,
+    };
+Valid.type(object, "Object", "foo,bar"); // -> false (未知のkey "buz" が存在する)
+Valid.type(object, "Object", "foo,bar,buz,pee"); // -> true ("pee" が省略されているものとして true になる)
+```
+
+
+```
+
+types に "Object" または "JSON" を指定し、validate に key名や JSON を指定すると、Object の key をバリデーションします。
+
+```js
+var json = {
+    
+    };
+Valid.type("JSON
+
+```
 
 
 [Minify.js]: https://github.com/uupaa/Minify.js/wiki/
