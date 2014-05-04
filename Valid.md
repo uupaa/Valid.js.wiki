@@ -1,8 +1,8 @@
 JavaScript には、静的な型のチェック機能と Assertion 機能が不足しています。  
 Valid.js は、動的な型チェック機能と、Assertion 機能を提供します。  
-Valid.js は WebModule に適合したモジュールとして書かれていますが、一般的な JavaScript でも利用可能です。
+Valid.js は [WebModule][] に適合したモジュールとして書かれていますが、一般的な JavaScript でも利用可能です。
 
-Assertion とは、プログラマーが「この場合はこうあるべき」と考えている内容をコード化で表明したものです。  
+Assertion とは、プログラマーが「この場合はこうあるべき」と考えている内容をコードで表明したものです。  
 値のチェックを行い、問題が発生している場合は、プログラムの実行を中断する目的で利用します。  
 
 Assertion を使うと、プログラムの矛盾やバグを実行時に検出することができます。
@@ -87,6 +87,11 @@ function _if(value, fn, hint) {
 }
 //}@assert
 ```
+
+## Valid.type
+
+Valid.type(value:Any, types:String, validate:String/JSON = null):Boolean は、value の型が types な事を確認します。
+
 
 
 [Minify.js]: https://github.com/uupaa/Minify.js/wiki/
