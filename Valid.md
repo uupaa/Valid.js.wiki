@@ -77,7 +77,7 @@ function theFunction(param,      // @arg Object: { type, target }
     _if(!Valid.type(param, "Object", "source,target"), theFunction, "param");
     
     // param.type が String型 で、 "DOM", "SVG", "CSS" のどれかな事をチェックしています
-    _if(!Valid.type(param.type, "String") || !/^(DOM|SVG|CSS)$/.test(param.type)), theFunction, "param.type");
+    _if(!Valid.type(param.type, "String") || !/^(DOM|SVG|CSS)$/.test(param.type), theFunction, "param.type");
 
     // param.target が String型または省略可能な事をチェックしています
     _if(!Valid.type(param.target, "String/omit"), theFunction, "param.target");
@@ -88,11 +88,9 @@ function theFunction(param,      // @arg Object: { type, target }
 
     theFunction2(para, callback);
 }
-```
-
-_if(...) 関数の実装です
-
-```js
+function theFunction2(param, callback) {
+    callback(param.type, param.target); // callback が null な場合はここで例外が発生します
+}
 //{@assert
 function _if(value, fn, hint) {
     if (value) {
