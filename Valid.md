@@ -1,21 +1,18 @@
-JavaScript には、静的な型のチェック機能と Assertion 機能がありません。  
-(Assertion とは、プログラマーが「この場合はこうあるべき」と考えている内容をコードで表明したものです。プログラムの矛盾やバグを実行時に検出することができます)
+JavaScript には静的な型のチェック機能と Assertion 機能がありません。  
+(Assertion とは、プログラマーが「この場合はこうあるべき」と考えている内容をコードで表明したものです。プログラムの矛盾やバグを実行時に検出することができます。Assert とも呼ばれます)
   
-Valid.js は [WebModule][] 用に、動的な型チェック機能と、Assertion + α な便利機能( [Valid.type][], [Valid.keys][], [Valid.json][], [Valid.stack][] )を提供します。
+Valid.js は JavaScript に不足している動的な型チェック機能と、Assertion + α な便利機能( [Valid.type][], [Valid.keys][], [Valid.json][], [Valid.stack][] )を提供します。
 
 ## リリース環境への対応
 
-Assertion はデバッグ時には大変有効な機能ですが、十分にデバッグが終わっているであろうリリース環境においては、ただのオーバーヘッドを生むだけの不要な存在になります。
+Assertion はデバッグ時には大変有効な機能ですが、十分にデバッグが終わっている前提のリリースビルドにおいては、Assertion のコードは、ただのオーバーヘッドを生むだけの存在になります。
 
-なんとかしてリリースビルドしたコードから Assertion 用の機能を取り除く必要があります。
+プログラマーは、なんとかしてリリースビルドしたコードから Assertion コードを取り除く必要がありますが、  
+[WebModule][] + [Minify.js][] な環境では以下のように半自動化されています。 
 
-[WebModule][] + [Minify.js][] では以下のようにします。 
+### リリースビルドしたコードから Assertion コードを取り除く方法
 
-### リリースビルドしたコードから Assertion 用の機能を取り除く方法
-
-リリース環境で Assertion 関連のコードが自動的に削除されるようにするには、Valid.js に関係するコードを {@assert ... }@assert で囲っておきます。  
-
-{@assert ... }@assert で囲った部分は、[Minify.js][] によるリリースビルドで自動的に削除され、コードの容量を削減できます。
+[Minify.js][] には、{@assert ... }@assert や {@debug ... }@debug で囲われたコードブロックを、ビルド時に自動的に削除する機能(プリプロセス)があり、これを利用します。
 
 ```js
 //{@assert
@@ -23,7 +20,7 @@ for (var i = 0; i < 10000000000; ++i) { console.log(i); }
 //}@assert
 ```
 
-上記のコードを [Minify.js][] でリリースビルド(`$ npm run build-release`) すると以下のように、全て無かった事になります。
+上記のコードを [Minify.js][] でビルド(`$ npm run build-release`) すると全て消えます。
 
 ```js
 
