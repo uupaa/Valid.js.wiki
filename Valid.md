@@ -54,7 +54,7 @@ function theFunction(param,      // @arg Object: { type, target }
                                  //     param.type - String: "DOM" or "SVG" or "CSS"
                                  //     param.target - String(= ""):
                      callback) { // @arg Function(= null): callback(param.type:String, param.target:String = ""):void
-    theFunction2(para, callback);
+    theFunction2(param, callback);
 }
 function theFunction2(param, callback) {
     if (callback) {
@@ -88,7 +88,7 @@ function theFunction(param,      // @arg Object: { type, target }
     _if(!Valid.type(callback, "Function/omit"), theFunction, "callback");
 //}@assert
 
-    theFunction2(para, callback);
+    theFunction2(param, callback);
 }
 function theFunction2(param, callback) {
     if (callback) {
@@ -254,8 +254,8 @@ Valid.stack("Hello callstack");
 
 
 
-[WebModule]: https://github.com/uupaa/WebModule/wiki/
-[Minify.js]: https://github.com/uupaa/Minify.js/wiki/
+[WebModule]: https://github.com/uupaa/WebModule/wiki/WebModule
+[Minify.js]: https://github.com/uupaa/Minify.js/wiki/Minify
 [Valid.type]: #validtype
 [Valid.keys]: #validkeys
 [Valid.json]: #validjson
