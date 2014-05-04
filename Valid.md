@@ -57,7 +57,9 @@ function theFunction(param,      // @arg Object: { type, target }
     theFunction2(para, callback);
 }
 function theFunction2(param, callback) {
-    callback(param.type, param.target); // callback が null な場合はここで例外が発生します
+    if (callback) {
+        callback(param.type, param.target);
+    }
 }
 ```
 
@@ -89,7 +91,9 @@ function theFunction(param,      // @arg Object: { type, target }
     theFunction2(para, callback);
 }
 function theFunction2(param, callback) {
-    callback(param.type, param.target); // callback が null な場合はここで例外が発生します
+    if (callback) {
+        callback(param.type, param.target);
+    }
 }
 //{@assert
 function _if(value, fn, hint) {
@@ -104,6 +108,12 @@ function _if(value, fn, hint) {
     }
 }
 //}@assert
+```
+
+```js
+theFunction({ type: "Canvas", target: "..." }, function(type, target) {
+    
+});
 ```
 
 ## Valid.type
