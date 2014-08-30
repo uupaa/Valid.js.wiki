@@ -12,12 +12,20 @@ Assertion コードは、デバッグ時には大変有効な機能ですが、�
 
 ### リリースビルドしたコードから Assertion コードを取り除く
 
-[Minify.js][] には、{@assert ... }@assert や {@debug ... }@debug で囲われたコードブロックをビルド時に自動的に削除する機能(プリプロセス)があります。これを利用します。
+[Minify.js][] には、{@dev ... }@dev, {@debug ... }@debug, {@assert ... }@assert で囲われたコードブロックをビルド時に自動的に削除する機能(プリプロセス)があります。これを利用します。
 
 ```js
 //{@assert
 for (var i = 0; i < 10000000000; ++i) { console.log(i); }
 //}@assert
+
+//{@dev
+alert("develop");
+//}@dev
+
+//{@debug
+alert("debug");
+//}@debug
 ```
 
 上記のコードを [Minify.js][] でビルド(`$ npm run build-release`) すると全て消えます。
@@ -30,90 +38,129 @@ for (var i = 0; i < 10000000000; ++i) { console.log(i); }
 
 ## Valid.js の使い方
 
-以下のように variable ブロックで Valid.js を import (require) してください。  
-(WebModule 以外の環境で利用する方は、ここは気にしないでください)
+以下のように validate / assertions ブロックに {@dev ... }@dev コードブロックを埋め込みます。
+
 
 ```js
 (function(global) {
 
-// --- variable --------------------------------------------
-//{@assert
-var Valid = global["Valid"] || require("uupaa.valid.js");
-//}@assert
+// --- validate / assertions -------------------------------
+//{@dev
+function $valid(val, fn, hint) { if (global["Valid"]) { global["Valid"](val, fn, hint); } }
+function $type(obj, type) { return global["Valid"] ? global["Valid"].type(obj, type) : true; }
+//function $keys(obj, str) { return global["Valid"] ? global["Valid"].keys(obj, str) : true; }
+function $some(val, str, ignore) { return global["Valid"] ? global["Valid"].some(val, str, ignore) : true; }
+//function $args(fn, args) { if (global["Valid"]) { global["Valid"].args(fn, args); } }
+//}@dev
 
+// --- exports ---------------------------------------------
+
+})((this || 0).self || global);
 ```
 
-続いて、引数の型や値のチェックを行いたい関数に、{@assert ... }@assert ブロックとともに、[Valid.type][] を使ったコードを記述していきます。
-
-以下の theFunction は引数(param, callback) をチェックせず、別の関数 theFunction2 にそのまま渡しています。  
-theFunction は渡された引数に問題があるかどうかをチェックしていないため、より深い部分(theFunction2)でエラーが発生した場合に、原因特定に無駄な時間がかかる、脆弱でナイーブなコードになっています。  
+利用する場合は、 
 
 ```js
-// 元のナイーブなコード
-function theFunction(param,      // @arg Object: { type, target }
-                                 //     param.type - String: "DOM" or "SVG" or "CSS"
-                                 //     param.target - String(= ""):
-                     callback) { // @arg Function(= null): callback(param.type:String, param.target:String = ""):void
-    theFunction2(param, callback);
+function foo(value) { // @arg Boolean = false  
+
+//{@dev
+    $valid($type(value, "Boolean|omit"), foo, "value");
+//}@dev
+
 }
-function theFunction2(param, callback) {
+```
+
+のようにします。  
+
+こうすることで、Valid.js が import されている場合に、Valid() と Valud.type() などの機能が有効化されます。
+
+以下のように直接 import して使用すると、WebModule 以外の環境で動作させるのが面倒になるため、おすすめできません。
+
+```js
+(function(global) {
+
+// --- dependency modules ----------------------------------
+var Valid = global["Valid"] || require("uupaa.valid.js"); // お勧めしません
+
+// --- implements ------------------------------------------
+function foo(value) { // @arg Boolean = false  
+
+//{@dev
+    $valid($type(value, "Boolean|omit"), foo, "value");
+//}@dev
+
+}
+
+// --- validate / assertions -------------------------------
+
+// --- exports ---------------------------------------------
+
+})((this || 0).self || global);
+```
+
+
+
+続いて、引数の型や値のチェックを行いたい関数の内側に、{@dev ... }@dev ブロックとともに、 $valid と $type を使ったコードを記述していきます。
+
+以下の foo は引数(param, callback) をチェックせず、別の関数 bar にそのまま渡しています。  
+foo は渡された引数に問題があるかどうかをチェックしていないため、より深い部分(bar)でエラーが発生した場合に、原因の特定に手間がかかるナイーブ(脆弱)なコードになっています。  
+
+```js
+// ナイーブなコード
+function foo(param,      // @arg Object - { type, target }
+                         // @param.type String - "DOM" or "SVG" or "CSS"
+                         // @param.target String = ""
+             callback) { // @arg Function = null - callback(param.type:String, param.target:String = ""):void
+    bar(param, callback);
+}
+
+function bar(param, callback) {
     if (callback) {
         callback(param.type, param.target);
     }
 }
 ```
 
-このような脆弱でナイーブなコードを、より頑強でソリッドなコードにするのが Valid.js です。
+このようなナイーブなコードを、より頑強でソリッドなコードにするのが Valid.js です。
 
 以下のようにすることで、型のチェック, 値のチェック, param keys のバリデーションが行えます。
 
 ```js
 // ソリッドなコード
-function theFunction(param,      // @arg Object: { type, target }
-                                 //     param.type - String: "DOM" or "SVG" or "CSS"
-                                 //     param.target - String(= ""):
-                     callback) { // @arg Function(= null): callback(param.type:String, param.target:String = ""):void
-//{@assert
-    // param が Object型 で、param の key は source と target 以外にありえない事をチェックしています。
-    // 問題がある場合は、_if(...) により、theFunction のコードをコンソールにダンプし、例外を上げます。
-    _if(!Valid.type(param, "Object", "type,target"), theFunction, "param");
-    
-    // param.type が String型 で、 "DOM", "SVG", "CSS" のどれかな事をチェックしています
-    _if(!Valid.type(param.type, "String") || !/^(DOM|SVG|CSS)$/.test(param.type), theFunction, "param.type");
+function foo(param,      // @arg Object - { type, target }
+                         // @param.type String - "DOM" or "SVG" or "CSS"
+                         // @param.target String = ""
+             callback) { // @arg Function = null - callback(param.type:String, param.target:String = ""):void
+//{@dev
+    // [1] param が Object型 な事を確認しています
+    // [2] Object.keys(param) に含まれる key が "type" と "target" で、それ以外の不純物がない事を確認しています
+    // [3] param.type が String型 で、 内容が "DOM", "SVG", "CSS" の何れかである事を確認しています
+    // [4] param.target が String型 で省略可能な事をチェックしています
+    // [5] callback が Function型で省略可能な事をチェックしています
 
-    // param.target が String型または省略可能な事をチェックしています
-    _if(!Valid.type(param.target, "String/omit"), theFunction, "param.target");
+    $valid($type(param, "Object"), foo, "param"); // [1]
+    $valid($keys(param, "type|target"), foo, "param"); // [2]
+    $valid($type(param.type, "String") && $some(param.type, "DOM|SVG|CSS"), foo, "param.type"); // [3]
+    $valid($type(param.target, "String|omit"), foo, "param.target"); // [4]
+    $valid($type(callback, "Function|omit"), foo, "callback"); // [5]
+//}@dev
 
-    // callback が Function型で省略可能な事をチェックしています
-    _if(!Valid.type(callback, "Function/omit"), theFunction, "callback");
-//}@assert
-
-    theFunction2(param, callback);
+    bar(param, callback);
 }
-function theFunction2(param, callback) {
+
+function bar(param, callback) {
     if (callback) {
         callback(param.type, param.target);
     }
 }
-//{@assert
-function _if(value, fn, hint) {
-    if (value) {
-        var message = fn.name + "(" + hint + ")";
-
-        console.error(Valid.stack(message));
-        Help(fn, hint);
-        throw new Error(message);
-    }
-}
-//}@assert
 ```
 
 ```js
-theFunction({ type: "Canvas", target: "..." }, function(type, target) { });
+foo({ type: "Canvas", target: "..." }, function(type, target) { });
 ```
 
 上記の誤った( type: "Canvas" )のコードを指定すると、Valid.js が機能する様子を確認することができます。  
-Assertion が発動すると、DevTools のコンソールに theFunction の内容がダンプされ、
+Assertion が発動すると、DevTools のコンソールに foo の内容がダンプされ、
 問題が param.type にあることをハイライトのヒントで表示しています。
 
 ![](http://gyazo.com/33872686391e379c1f010a799ae8af34.png)
@@ -121,13 +168,14 @@ Assertion が発動すると、DevTools のコンソールに theFunction の内
 
 ## Valid.type
 
-Valid.type(value:Any, types:String, validate:String/JSON = null):Boolean は、value の型が types のいずれかと一致する場合は true を返し、全て一致しない場合は false を返します。
+Valid.type(value:Any, types:String):Boolean は、value の型が types のいずれかと一致する場合に true を返します。
 
-types には value が取りうる型名を複数指定可能です。複数指定する場合は "Object/Function" のようにスラッシュ(/)区切りで指定します。型名は大文字小文字を区別しません。
+types には value が取りうる型名を複数指定可能です。複数指定する場合は "Object|Function" のように区切って指定します。型名は大文字小文字を区別しません。  
+区切り文字に使用できる文字種は、カンマ(,), パイプ(|), スラッシュ(/) の何れかです。
 
 ```js
 Valid.type(123, "String");          // -> false
-Valid.type(null, "null/undefined"); // -> true
+Valid.type(null, "null|undefined"); // -> true
 ```
 
 value が types のいずれかのベースクラスと型が一致するかどうかも比較できます。
@@ -157,23 +205,11 @@ Valid.type(myclass, "MyClass"); // -> true
 | "json"    | Valid.json で、JSON Scheme のバリデーションを行います |
 | "typedarray" | value が TypedArray 型なら true になります |
 
-Valid.type(object, "Object", "key1,key2") とすることで、 型と [Valid.keys] による key のチェックを同時に行うことができます。
-
-```js
-var object = {
-        "foo": 1,
-        "bar": 2,
-        "buz": 3,
-    };
-
-Valid.type(object, "Object", "foo,bar"); // -> false (想定外のkey "buz" が存在するため false になる)
-Valid.type(object, "Object", "foo,bar,buz,pee"); // -> true ("pee" が省略されているものとして true になる)
-```
 
 ## Valid.keys
 
-Valid.keys(value:Object, keys:String):Boolean は、value が 想定外の key を含んでいる場合に false を返します。  
-複数の key を指定する場合は、カンマで連結し "foo,bar,buz" のように指定します。
+Valid.keys(value:Object|null|undefined, keys:String):Boolean は、Object.keys(value) が返す Array に想定外の key が含まれている場合に false を返します。  
+keys に複数の key を指定する場合は、区切り文字で連結し "foo|bar|buz" のように指定します。
 
 ```js
 var object = {
@@ -182,15 +218,16 @@ var object = {
         "buz": 3,
     };
 
-Valid.keys(object, "foo,bar"); // -> false (想定外のkey "buz" が存在するため false になる)
-Valid.keys(object, "foo,bar,buz,pee"); // -> true ("pee" が省略されているものとして true になる)
+Valid.keys(object, "foo|bar"); // -> false (想定外のkey "buz" が存在するため false になる)
+Valid.keys(object, "foo|bar|buz|pee"); // -> true ("pee" が省略されているものとして true になる)
 ```
 
 ## Valid.some
 
-Valid.some(value:String|null|undefined, candidate:Object|String, ignoreCase:Boolean = false):Boolean は、value が candidate で指定された文字列のどれかである場合に true を返します。
+Valid.some(value:String|null|undefined, candidate:Object|String, ignoreCase:Boolean = false):Boolean は、value が candidate で指定された文字列のどれかである場合に true を返します。  
+candidate が Object の場合は、事前に `candidate = Object.keys(candidate).join("|")` を行います。
 
-value が null または undefined の場合も true を返します。
+value が null または undefined の場合は true を返します。
 
 candidate には、区切り文字で区切られた文字列を指定します。区切り文字はカンマ(,), パイプ(|), スラッシュ(/) の何れかです。  
 ignoreCase が true なら大文字小文字を区別せずに比較します。
@@ -231,7 +268,7 @@ Valid.some(null, "foo|bar"); // -> true
 Valid.json(json:Object, scheme:Object):Boolean は、json と scheme を比較し一致する場合に true を返します。
 
 json と同じ階層構造を持ち、各要素の型が一致する JSON Object を scheme に指定します。  
-各要素の値は一致している必要はありません。
+各要素の型の一致をチェックします。値が一致している必要はありません。
 
 ```js
 var json = {
