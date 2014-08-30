@@ -49,7 +49,7 @@ alert("debug");
 function $valid(val, fn, hint) { if (global["Valid"]) { global["Valid"](val, fn, hint); } }
 function $type(obj, type) { return global["Valid"] ? global["Valid"].type(obj, type) : true; }
 //function $keys(obj, str) { return global["Valid"] ? global["Valid"].keys(obj, str) : true; }
-function $some(val, str, ignore) { return global["Valid"] ? global["Valid"].some(val, str, ignore) : true; }
+//function $some(val, str, ignore) { return global["Valid"] ? global["Valid"].some(val, str, ignore) : true; }
 //function $args(fn, args) { if (global["Valid"]) { global["Valid"].args(fn, args); } }
 //}@dev
 
@@ -72,31 +72,7 @@ function foo(value) { // @arg Boolean = false
 
 のようにします。  
 
-こうすることで、Valid.js が import されている場合に、Valid() と Valud.type() などの機能が有効化されます。
-
-以下のように直接 import して使用すると、WebModule 以外の環境で動作させるのが面倒になるため、おすすめできません。
-
-```js
-(function(global) {
-
-// --- dependency modules ----------------------------------
-var Valid = global["Valid"] || require("uupaa.valid.js"); // お勧めしません
-
-// --- implements ------------------------------------------
-function foo(value) { // @arg Boolean = false  
-
-//{@dev
-    $valid($type(value, "Boolean|omit"), foo, "value");
-//}@dev
-
-}
-
-// --- validate / assertions -------------------------------
-
-// --- exports ---------------------------------------------
-
-})((this || 0).self || global);
-```
+こうすることで、Valid.js が import されている場合に、Valid.js の機能が有効化されます。
 
 
 
