@@ -1,7 +1,7 @@
 JavaScript には静的な型チェックと Assertion がありません。  
 (Assertion とは、プログラマーが「この場合はこうあるべき」と考えている内容をコードで表明したものです。プログラムの矛盾やバグを実行時に検出する目的で使われます)
   
-Valid.js は JavaScript に不足している型チェックと、Assertion + α な便利機能( [Valid.type][], [Valid.keys][], [Valid.json][], [Valid.stack][] )を提供します。
+Valid.js は JavaScript に不足している型チェックと、Assertion + α な便利機能( [Valid.type][], [Valid.keys][], [Valid.some][], [Valid.json][], [Valid.stack][] )を提供します。
 
 ## リリース環境への対応
 
@@ -186,6 +186,46 @@ Valid.keys(object, "foo,bar"); // -> false (想定外のkey "buz" が存在す�
 Valid.keys(object, "foo,bar,buz,pee"); // -> true ("pee" が省略されているものとして true になる)
 ```
 
+## Valid.some
+
+Valid.some(value:String|null|undefined, candidate:Object|String, ignoreCase:Boolean = false):Boolean は、value が candidate で指定された文字列のどれかである場合に true を返します。
+
+value が null または undefined の場合も true を返します。
+
+candidate には、区切り文字で区切られた文字列を指定します。区切り文字はカンマ(,), パイプ(|), スラッシュ(/) の何れかです。  
+ignoreCase が true なら大文字小文字を区別せずに比較します。
+
+```js
+function Valid_some(value,        // @arg String|null|undefined - "a"
+                    candidate,    // @arg Object|String - "a|b|c"
+                    ignoreCase) { // @arg Boolean = false
+                                  // @ret Boolean - true -> has, false -> has not
+    ignoreCase = ignoreCase || false;
+
+    if (value === null || value === undefined) {
+        return true; // [!]
+    }
+    var keys = typeof candidate === "string"              ? candidate.split(SPLITTER)
+             : candidate.constructor === ({}).constructor ? Object.keys(candidate)
+             : [];
+
+    if (ignoreCase) {
+        value = value.toLowerCase();
+    }
+    return keys.some(function(token) {
+        if (ignoreCase) {
+            return value === token.toLowerCase();
+        }
+        return value === token;
+    });
+}
+```
+
+```js
+Valid.some("foo", "foo|bar"); // -> true
+Valid.some(null, "foo|bar"); // -> true
+```
+
 ## Valid.json
 
 Valid.json(json:Object, scheme:Object):Boolean は、json と scheme を比較し一致する場合に true を返します。
@@ -257,6 +297,7 @@ Valid.stack("Hello callstack");
 [WebModule]: https://github.com/uupaa/WebModule/wiki/WebModule
 [Minify.js]: https://github.com/uupaa/Minify.js/wiki/Minify
 [Valid.type]: #validtype
+[Valid.some]: #validsome
 [Valid.keys]: #validkeys
 [Valid.json]: #validjson
 [Valid.stack]: #validstack
