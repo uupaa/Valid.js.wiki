@@ -138,7 +138,7 @@ foo({ type: "Canvas", target: "..." }, function(type, target) { });
 Assertion が発動すると、DevTools のコンソールに foo の内容がダンプされ、
 問題が param.type にあることをハイライトのヒントで表示しています。
 
-![](http://gyazo.com/33872686391e379c1f010a799ae8af34.png)
+![](http://gyazo.com/e1145f7c0c1af5bb078ab163c8dc3906.png)
 
 
 ## Valid.type
