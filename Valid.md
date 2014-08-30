@@ -175,10 +175,9 @@ Valid.type(myclass, "MyClass"); // -> true
 
 | types   |         |
 |---------|---------|
-| "omit"  | 引数が省略可能なことを明示します。<br />"null/undefined" と同じ結果になります |
+| "omit"  | 引数が省略可能なことを明示します。<br />"null|undefined" と同じ結果になります |
 | "integer" | 小数点以下を持たない数値なら true になります |
-| "json"    | Valid.json で、JSON Scheme のバリデーションを行います |
-| "typedarray" | value が TypedArray 型なら true になります |
+| "typedarray" | value が TypedArray 型(Uint8Array, Float32Array, ...)なら true になります |
 
 
 ## Valid.keys
