@@ -136,7 +136,7 @@ foo({ type: "Canvas", target: "..." }, function(type, target) { });
 
 上記の誤った( type: "Canvas" )のコードを指定すると、Valid.js が機能する様子を確認することができます。  
 Assertion が発動すると、DevTools のコンソールに foo の内容がダンプされ、
-問題が param.type にあることがハイライト表示されます。
+問題の箇所( param.type )がハイライト表示されます。
 
 ![](http://gyazo.com/e1145f7c0c1af5bb078ab163c8dc3906.png)
 
