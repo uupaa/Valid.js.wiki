@@ -14,7 +14,7 @@ var Valid = global["Valid"] || require("uupaa.valid.js"); // お勧めしませ�
 function foo(value) { // @arg Boolean = false  
 
 //{@dev
-    $valid($type(value, "Boolean|omit"), foo, "value");
+    Valid(Valid.type(value, "Boolean|omit"), foo, "value");
 //}@dev
 
 }
