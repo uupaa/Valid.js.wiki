@@ -74,7 +74,7 @@ function foo(value) { // @arg Boolean = false
 
 こうすることで、Valid.js が import されている場合に、Valid.js の機能が有効化されます。
 
-初期の WebModule は[古いスタイル](old-style)で書かれている場合がありますが、可能ならば現在の新しいスタイルで記述してください。 
+2014/08 以前に作成された WebModule は[古いスタイル](old-style)で書かれている場合があります。ご注意ください。 
 
 ## 例
 以下の foo は引数(param, callback) をチェックせず、別の関数 bar にそのまま渡しています。  
