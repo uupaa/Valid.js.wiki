@@ -3,6 +3,8 @@ JavaScript には静的な型チェックと Assertion がありません。
   
 Valid.js は JavaScript に不足している型チェックと、Assertion + α な便利機能( [Valid.type][], [Valid.keys][], [Valid.some][], [Valid.json][], [Valid.stack][] )を提供します。
 
+[サポートしている型の一覧](./types) も参照してください。
+
 ## リリース環境への対応
 
 Assertion コードは、デバッグ時には大変有効な機能ですが、十分にデバッグが終わっている前提のリリースビルドにおいては、ただのオーバーヘッドを生むだけの存在になります。
