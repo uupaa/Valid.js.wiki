@@ -46,5 +46,5 @@ JavaScript が提供している Null や String などの 基本的な型名の
 | "RRGGBB"                  |                  | 0x000000 から 0xffffff の整数      |
 | "RRGGBBAA"                |                  | Uint32 の alias           |
 | "AARRGGBB"                |                  | Uint32 の alias           |
-| ユーザ定義クラス          |                  | ユーザが定義したクラス名  |
+| ユーザ定義クラス          |                  | Foo, Bar などのユーザが定義したクラス名  |
 
