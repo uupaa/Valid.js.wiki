@@ -1,0 +1,49 @@
+Valid.js の Valid.type(value:Any, types:String):Boolean の types に指定できる型名の一覧です。
+
+JavaScript が提供している Null や String などの 基本的な型名の他に、Any, Omit, Integer などの特殊な型名やユーザが定義したクラス名を指定することがきます。
+
+型名は大文字小文字を区別しますが、"Null" や "Undefined", "Any" などの型名は利便性のために小文字でも指定が可能です。
+
+
+
+| type names                | ignore<br />case |            |
+|---------------------------|------------------|------------|
+| ---  基本型 ---           |                  |            |
+| "Null", "null"            | YES              | null       |
+| "Undefined", "undefined"  | YES              | undefined  |
+| "Array"                   |                  |            |
+| "Object"                  |                  |            |
+| "String"                  |                  |            |
+| "Number"                  |                  | IEEE754    |
+| "Boolean"                 |                  |            |
+| "RegExp"                  |                  |            |
+| "Date"                    |                  |            |
+| "Error" 及び派生型        |                  |            |
+| --- TypedArray型 ---      |                  |            |
+| "Uint8Array"              |                  |            |
+| "Uint8ClampedArray"       |                  |            |
+| "Uint16Array"             |                  |            |
+| "Uint32Array"             |                  |            |
+| "Int8Array"               |                  |            |
+| "Int16Array"              |                  |            |
+| "Int32Array"              |                  |            |
+| "Float32Array"            |                  |            |
+| "Float64Array"            |                  |            |
+| --- 整数型 ---            |                  |            |
+| "Int8"                    |                  | -0x80 から 0x7f の整数             |
+| "Int16"                   |                  | -0x8000 から 0x7fff の整数         |
+| "Int32"                   |                  | -0x80000000 から 0x7fffffff の整数 |
+| "Uint8"                   |                  | 0x00 から 0xff の整数              |
+| "Uint16"                  |                  | 0x0000 から 0xffff の整数          |
+| "Uint32"                  |                  | 0x00000000 から 0xffffffff の整数  |
+| --- 総称/特殊型 ---       |                  |             |
+| "this"                    |                  | クラスのインスタンスを示す特殊な型 |
+| "Any", "any"              | YES              | あらゆる型を示す特殊な型   |
+| "Void", "void"            | YES              | "Undefined" の alias       |
+| "Omit" or "omit"          | YES              | "Undefined|Null" の alias<br />省略可能を示す特殊な型 |
+| "Integer"                 |                  | 小数点を持たない数値を示す特殊な型 |
+| "TypedArray"              |                  | TypedArray の何れかで有ることを示す特殊な型 |
+| "RRGGBB"                  |                  | 0x000000 から 0xffffff の整数      |
+| "RRGGBBAA"                |                  | Uint32 の alias           |
+| "AARRGGBB"                |                  | Uint32 の alias           |
+| ユーザ定義クラス          |                  | ユーザが定義したクラス名  |
