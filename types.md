@@ -9,12 +9,12 @@ JavaScript が提供している Null や String などの 基本的な型名の
 | type names                | ignore<br />case |            |
 |---------------------------|------------------|------------|
 | ---  基本型 ---           |                  |            |
-| "Null", "null"            | YES              | null       |
-| "Undefined", "undefined"  | YES              | undefined  |
+| "Null", "null"            | YES              |            |
+| "Undefined", "undefined"  | YES              |            |
 | "Array"                   |                  |            |
 | "Object"                  |                  |            |
 | "String"                  |                  |            |
-| "Number"                  |                  | IEEE754    |
+| "Number"                  |                  | IEEE754, 整数,小数,NaN,Infinity |
 | "Boolean"                 |                  |            |
 | "RegExp"                  |                  |            |
 | "Date"                    |                  |            |
@@ -47,3 +47,4 @@ JavaScript が提供している Null や String などの 基本的な型名の
 | "RRGGBBAA"                |                  | Uint32 の alias           |
 | "AARRGGBB"                |                  | Uint32 の alias           |
 | ユーザ定義クラス          |                  | ユーザが定義したクラス名  |
+
