@@ -147,8 +147,9 @@ Assertion が発動すると、DevTools のコンソールに foo の内容が�
 
 Valid.type(value:Any, types:String):Boolean は、value の型が types のいずれかと一致する場合に true を返します。
 
-types には value が取りうる型名を複数指定可能です。複数指定する場合は "Object|Function" のように区切って指定します。型名は大文字小文字を区別しません。  
-区切り文字に使用できる文字種は、カンマ(,), パイプ(|), スラッシュ(/) の何れかです。
+[types には value が取りうる型名を複数指定可能です](./types)。複数指定する場合は "Object|Function" のように区切って指定します。一部の型名は大文字小文字を区別しません。  
+区切り文字に使用できる文字種は、パイプ(|) の何れかです。  
+歴史的な理由で区切り文字にはカンマ(,)とスラッシュ(/)も使用できますが、非推奨です。
 
 ```js
 Valid.type(123, "String");          // -> false
@@ -173,7 +174,7 @@ var myclass = new MyClass();
 Valid.type(myclass, "MyClass"); // -> true
 ```
 
-特別な機能をもった型名も存在します。
+[特別な機能をもった型名](./types)も存在します。
 
 | types   |         |
 |---------|---------|
