@@ -30,21 +30,22 @@ JavaScript が提供している Null や String などの 基本的な型名の
 | "Float32Array"            |                  |            |
 | "Float64Array"            |                  |            |
 | --- 整数型 ---            |                  |            |
-| "Int8"                    |                  | -0x80 から 0x7f の整数             |
-| "Int16"                   |                  | -0x8000 から 0x7fff の整数         |
-| "Int32"                   |                  | -0x80000000 から 0x7fffffff の整数 |
-| "Uint8"                   |                  | 0x00 から 0xff の整数              |
-| "Uint16"                  |                  | 0x0000 から 0xffff の整数          |
-| "Uint32"                  |                  | 0x00000000 から 0xffffffff の整数  |
+| "Int8"                    | YES              | -0x80 から 0x7f の整数             |
+| "Int16"                   | YES              | -0x8000 から 0x7fff の整数         |
+| "Int32"                   | YES              | -0x80000000 から 0x7fffffff の整数 |
+| "Uint8"                   | YES              | 0x00 から 0xff の整数              |
+| "Uint16"                  | YES              | 0x0000 から 0xffff の整数          |
+| "Uint32"                  | YES              | 0x00000000 から 0xffffffff の整数  |
 | --- 総称/特殊型 ---       |                  |             |
 | "this"                    |                  | クラスのインスタンスを示す特殊な型 |
 | "Any", "any"              | YES              | あらゆる型を示す特殊な型   |
 | "Void", "void"            | YES              | "Undefined" の alias       |
 | "Omit" or "omit"          | YES              | "Undefined|Null" の alias<br />省略可能を示す特殊な型 |
-| "Integer"                 |                  | 小数点を持たない数値を示す特殊な型 |
+| "Integer"                 | YES              | 小数点を持たない数値を示す特殊な型 |
 | "TypedArray"              |                  | TypedArray の何れかで有ることを示す特殊な型 |
 | "RRGGBB"                  |                  | 0x000000 から 0xffffff の整数      |
 | "RRGGBBAA"                |                  | Uint32 の alias           |
 | "AARRGGBB"                |                  | Uint32 の alias           |
+| "TransferableObject"      |                  | ArrayBuffer, CanvasProxy, MessagePort の何れか |
+| "TransferableObjects"     |                  | ArrayBuffer, CanvasProxy, MessagePort からなる配列 |
 | ユーザ定義クラス          |                  | Foo, Bar などのユーザが定義したクラス名  |
-
