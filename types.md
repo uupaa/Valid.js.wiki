@@ -48,5 +48,5 @@ JavaScript が提供している Null や String などの 基本的な型名の
 | "AARRGGBB"                |                  | Uint32 の alias           |
 | "TransferableObject"      |                  | ArrayBuffer, CanvasProxy, MessagePort の何れか |
 | "TransferableObjects", <br /> "TransferableObjectArray" |                  | ArrayBuffer, CanvasProxy, MessagePort からなる配列 |                  |
-| "FunctionArray"           |                  |            |
+| "FunctionArray"           |                  | 関数のみを要素にもつ配列           |
 | ユーザ定義クラス          |                  | Foo, Bar などのユーザが定義したクラス名  |
