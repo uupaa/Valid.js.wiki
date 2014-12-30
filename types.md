@@ -43,6 +43,7 @@ JavaScript が提供している Null や String などの 基本的な型名の
 | "Omit" or "omit"          | YES              | "Undefined|Null" の alias<br />省略可能を示す特殊な型 |
 | "Integer"                 | YES              | 小数点を持たない数値を示す特殊な型 |
 | "TypedArray"              |                  | TypedArray の何れかで有ることを示す特殊な型 |
+| "Percent"                 | YES              | 0.0 から 1.0 までの数値 |
 | "RRGGBB"                  |                  | 0x000000 から 0xffffff の整数      |
 | "RRGGBBAA"                |                  | Uint32 の alias           |
 | "AARRGGBB"                |                  | Uint32 の alias           |
