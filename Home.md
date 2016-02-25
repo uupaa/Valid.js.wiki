@@ -8,7 +8,7 @@ JavaScript には静的な型チェックシステムがなく Assertion 機能�
 Valid.js は JavaScript に不足しているこれらの機能を提供します。
 
 - 例外を発生させる ( [Valid](Valid#valid) )
-- 関数と引数を評価する ( [Valid.args(Valid#validargs) )
+- 関数と引数を評価する ( [Valid.args](Valid#validargs) )
 - 型を検証する ( [Valid.type](Valid#validtype) )
 - 値を検証する ( [Valid.keys](Valid#validkeys), [Valid.values](Valid#validvalues), [Valid.some](Valid#validsome) )
 - JSON の構造と型を検証する ( [Valid.json](Valid#validjson) )
