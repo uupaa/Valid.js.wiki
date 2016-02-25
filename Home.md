@@ -15,6 +15,9 @@ Valid.js は JavaScript に不足しているこれらの機能を提供しま�
 
 [サポートしている型の一覧](./SupportTypes) も参照してください。
 
+WebModule には Valid.js がデフォルトで組み込まれており、WebModule でも Valid.js の機能を利用可能です。  
+(WebModule 動作環境では `Valid.type()` ではなく `$type()` でアクセスします)。
+
 ## リリース環境への対応
 
 Assertion は、デバッグ中は大変有効な機能ですが、十分にデバッグが終わっている前提のリリースビルドにおいては、オーバーヘッドを生む不要な存在です。
