@@ -2,7 +2,7 @@ Valid.js は Assertion 機能を提供するライブラリです。
 
 ## JavaScript does not have a solid-type-system.
 
-JavaScript には静的な型チェック システムがなく Assertion 機能もありません。  
+JavaScript には静的な型チェックシステムがなく Assertion 機能もありません。  
 (Assertion とは、プログラマーが「この場合はこうあるべき」と考えている内容をコードで表明したものです。プログラムの矛盾やバグをコンパイル時や実行時に検出する目的で使われます)
   
 Valid.js は JavaScript に不足しているこれらの機能を提供します。
