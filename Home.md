@@ -7,11 +7,12 @@ JavaScript には静的な型チェックシステムがなく Assertion 機能�
   
 Valid.js は JavaScript に不足しているこれらの機能を提供します。
 
-- Validation機能( [Valid.valid](Valid#validvalid) )
-- 型チェック機能( [Valid.type](Valid#validtype) )
-- データの中身を検証する機能( [Valid.keys](Valid#validkeys), [Valid.values](Valid#validvalues) )
-- JSON の型チェックを行う機能( [Valid.json](Valid#validjson) )
-- スタックトレースをダンプする機能( [Valid.stack](Valid#validstack) )
+- 例外を発生させる ( [Valid](Valid#valid) )
+- 関数と引数を評価する ( [Valid.args(Valid#validargs) )
+- 型を検証する ( [Valid.type](Valid#validtype) )
+- 値を検証する ( [Valid.keys](Valid#validkeys), [Valid.values](Valid#validvalues), [Valid.some](Valid#validsome) )
+- JSON の構造と型を検証する ( [Valid.json](Valid#validjson) )
+- スタックトレースをダンプする ( [Valid.stack](Valid#validstack) )
 
 [サポートしている型の一覧](./SupportTypes) も参照してください。
 
@@ -78,7 +79,6 @@ GLOBAL.$keys   = function(v, keys)    { return GLOBAL.Valid ? GLOBAL.Valid.keys(
 GLOBAL.$values = function(v, cd, ig)  { return GLOBAL.Valid ? GLOBAL.Valid.values(v, cd, ig) : true; };
 GLOBAL.$args   = function(api, args)  { return GLOBAL.Valid ? GLOBAL.Valid.args(api, args)   : true; };
 GLOBAL.$valid  = function(v, api, hl) { return GLOBAL.Valid ? GLOBAL.Valid(v, api, hl)       : true; };
-GLOBAL.$some   = $values; // [alias]
 //}@dev
 
 ...
@@ -165,4 +165,5 @@ Assertion が発動すると、DevTools のコンソールに foo の内容が�
 問題の箇所( param.type )がハイライト表示されます。
 
 ![](http://gyazo.com/e1145f7c0c1af5bb078ab163c8dc3906.png)
+
 
