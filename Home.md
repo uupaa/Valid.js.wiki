@@ -1,9 +1,5 @@
 Valid.js は Assertion 機能を提供するライブラリです。
 
-WebModule には Valid.js が組み込まれているため、
-WebModule でも Valid.js の機能(`$type()`, `$keys()` などが) を利用可能です。  
-(package.json の dependencies に uupaa.valid.js を記述する必要はありません)
-
 ## JavaScript does not have a solid-type-system.
 
 JavaScript には静的な型チェック システムがなく Assertion 機能もありません。  
