@@ -27,8 +27,9 @@ Valid(false) // -> Error("Validation Error: " + api.name + "(" + highlihgt + ") 
 
 ## Valid.args
 
-Valid.args(**api**:Function, **args**:Array|ArrayLike):void は、[Help.js のフォーマットで記述された](https://github.com/uupaa/Help.js/wiki/AddHelp#%E5%B1%9E%E6%80%A7)コメント部分から、関数の引数の型と戻り値の情報を読み取り、
-バリデーションコードを生成し **args** に渡された引数を自動的に評価します。
+Valid.args(**api**:Function, **args**:Array|ArrayLike):void は、[Help.js のフォーマットで記述された](https://github.com/uupaa/Help.js/wiki/AddHelp#%E5%B1%9E%E6%80%A7) 関数のコメント部分から、関数の引数の型と戻り値の情報を読み取り、バリデーションコードを生成し **args** に渡された引数を自動的に評価します。
+
+具体的には `@arg ...`, `@var_args ...`, `@ret ...` を読み取り、全ての引数と戻り値に対してバリデーション( `$valid($type(...))` 相当のコード) を実行します。 
 
 ```js
 function foo(arg1,   // @arg Number|String
@@ -220,4 +221,3 @@ Hello callstack
     at _next (file://localhost/Users/obara.takao/oss/my/Valid.js/node_modules/uupaa.test.js/lib/Test.js:212:13)
     at _runTest (file://localhost/Users/obara.takao/oss/my/Valid.js/node_modules/uupaa.test.js/lib/Test.js:206:5)
 ```
-
