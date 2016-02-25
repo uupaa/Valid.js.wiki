@@ -18,6 +18,9 @@ WebModule を使うと、リリースビルドから Assertion を取り除く�
 WebModule には、`{@dev ... }@dev`, `{@debug ... }@debug`, `{@assert ... }@assert` で囲われたコードブロックをビルド時に自動的に削除する機能(プリプロセス)があります。Valid.js でもこれを使ってコードを取り除きます。
 
 ```js
+// このコードは残ります
+console.log("hello")
+
 //{@assert
 for (var i = 0; i < 10000000000; ++i) {
     console.log(i);
@@ -33,9 +36,11 @@ alert("debug");
 //}@debug
 ```
 
-上記のコードを `npm run min` でビルドすると全て消えます。
+上記のコードを `npm run min` でビルドすると、 {@assert ... }@asset, {@dev ... }@dev, {@debug ... }@debug 部分は全て消えます。
 
 ```js
+// このコードは残ります
+console.log("hello")
 
 
 ```
