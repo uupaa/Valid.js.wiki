@@ -1,11 +1,59 @@
 
 ## API
 
-- [Valid.type](#validtype)
-- [Valid.keys](#validkeys)
-- [Valid.values](#validvalues)
-- [Valid.some](#validsome)
-- [Valid.json](#validjson)
+- [Valid.valid](#validvalid) - 例外を発生させます
+- [Valid.args](#validargs) - 自動的にバリデーションコードを生成し引数を評価します
+- [Valid.type](#validtype) - 型の一致を検査します
+- [Valid.keys](#validkeys) - 引数で与えられた Object/Array の key の値が想定通りか検査します
+- [Valid.values](#validvalues) - 引数で与えられた Object/Array の value の値が想定通りか検査します
+- [Valid.some](#validsome) - 引数で与えられた文字列が想定通りか検査します
+- [Valid.json](#validjson) - 引数で与えられたJSONの構造と型が想定通りか検査します
+- [Valid.stack](#validstack) - コールスタックの不要部分をカットした状態でダンプします
+
+## Valid
+
+Valid(**value**:Boolean, **api**:Function, **highlihgt**:String = ""):void は **value** が false の場合に例外を発生させます
+
+- **api** には関数を指定します
+- **highlihgt** には Syntax Highlight させたいキーワードを指定します
+
+**api** に指定した関数がコンソールにダンプされます
+
+```js
+Valid(false) // -> Error("Validation Error: " + api.name + "(" + highlihgt + ") is invalid value.");
+```
+
+![](http://gyazo.com/e1145f7c0c1af5bb078ab163c8dc3906.png)
+
+## Valid.args
+
+Valid.args(**api**:Function, **args**:Array|ArrayLike):void は、[Help.js のフォーマットで記述された](https://github.com/uupaa/Help.js/wiki/AddHelp#%E5%B1%9E%E6%80%A7)コメント部分から、関数の引数の型と戻り値の情報を読み取り、
+バリデーションコードを生成し **args** に渡された引数を自動的に評価します。
+
+```js
+function foo(arg1,   // @arg Number|String
+             arg2) { // @arg String = ""
+//{@dev
+    $args(foo, arguments);
+//}@dev
+
+    // your code
+}
+```
+
+上記のコードは、以下のコードと同じ結果になります。
+
+```js
+function foo(arg1,   // @arg Number|String
+             arg2) { // @arg String = ""
+//{@dev
+    $valid($type(arg1, "Number|String"), foo, "arg1");
+    $valid($type(arg2, "String|omit"),   foo, "arg2");
+//}@dev
+
+    // your code
+}
+```
 
 
 ## Valid.type
@@ -104,10 +152,12 @@ $values(null,  "foo|bar"       ); // -> true
 
 ## Valid.json
 
-Valid.json(**data**:JSONObject, **validate**:JSONObject):Boolean は、**data** と **validate** を比較し、階層構造と型が一致する場合に true を返します。
+Valid.json(**data**:JSONObject, **validate**:JSONObject):Boolean は、**data** と **validate** を比較し、構造と型が一致する場合に true を返します。
 
-**data** と同じ階層構造で同じ型を持つダミーの JSON Object を **validate** に指定します。  
-値が一致しているかどうかは検査しません。
+**data** と同じ構造で同じ型を持つダミーの JSON Object を **validate** に指定します。  
+
+この関数は、階層構造と型のチェックを行いますが、値が一致しているかどうかは検査しません。
+
 
 ```js
 var data = {
@@ -153,13 +203,14 @@ Valid.json(data, validate); // -> true
 
 ## Valid.stack
 
-Valid.stack(message:String = "", depth:Integer = 3):String は、スタックトレースを生成し、depth 分の行をカットした文字列を返します。
-message を指定すると、文字列の先頭行に設定します。
+Valid.stack(**message**:String = "", **depth**:Integer = 3):String は、コールスタックを生成し、depth 分の行をカットした文字列を返します。
+
+- **message** を先頭行に出力します。
 
 ```js
 Valid.stack("Hello callstack");
 
-"Hello callstack
+Hello callstack
     at FrameMirror.evaluate (native)
     at Object.evaluate (<anonymous>:354:28)
     at Object.InjectedScript._evaluateOn (<anonymous>:641:39)
@@ -167,5 +218,6 @@ Valid.stack("Hello callstack");
     at Object.InjectedScript.evaluateOnCallFrame (<anonymous>:691:21)
     at testValidType (file://localhost/Users/obara.takao/oss/my/Valid.js/test/test.js:62:16)
     at _next (file://localhost/Users/obara.takao/oss/my/Valid.js/node_modules/uupaa.test.js/lib/Test.js:212:13)
-    at _runTest (file://localhost/Users/obara.takao/oss/my/Valid.js/node_modules/uupaa.test.js/lib/Test.js:206:5)"
+    at _runTest (file://localhost/Users/obara.takao/oss/my/Valid.js/node_modules/uupaa.test.js/lib/Test.js:206:5)
 ```
+
