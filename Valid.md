@@ -61,7 +61,7 @@ function foo(arg1,   // @arg Number|String
 
 Valid.type(**value**:Any, **types**:String):Boolean は、**value** の型が **types** のいずれかと一致する場合に true を返します。
 
-[**types** には **value** が取りうる型名を複数指定可能です](./SupportTypes)。
+[**types** には **value** が取りうる型名を複数指定可能です](./SupportedTypes)。
 複数指定する場合は `"Object|Function"` のように区切り文字(`|`)で区切って指定します。一部の型名は大文字小文字を区別しません。  
 
 ```js
@@ -87,7 +87,7 @@ var myclass = new MyClass();
 $type(myclass, "MyClass"); // -> true
 ```
 
-[特別な機能をもった型名](./SupportTypes)も指定可能です。
+[特別な機能をもった型名](./SupportedTypes)も指定可能です。
 
 | types        |         |
 |--------------|---------|
