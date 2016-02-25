@@ -1,4 +1,4 @@
-Valid.type(value:Any, types:String):Boolean の types に指定できる型名の一覧です。
+WebModule に組み込まれている `$type` 関数や、`Valid.type` 関数の $type(**value**:Any, **types**:String):Boolean の **types** に指定できる型名の一覧です。
 
 JavaScript が提供している Null や String などの 基本的な型名の他に、any, omit, integer などの特殊な型名やユーザが定義したクラス名を指定することがきます。
 
