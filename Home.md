@@ -36,7 +36,7 @@ alert("debug");
 //}@debug
 ```
 
-上記のコードを `npm run min` でビルドすると、 {@assert ... }@asset, {@dev ... }@dev, {@debug ... }@debug 部分は全て消えます。
+上記のコードを `npm run min` でビルドすると、 `{@assert ... }@asset`, `{@dev ... }@dev`, `{@debug ... }@debug` 部分は全て消えます。
 
 ```js
 // このコードは残ります
