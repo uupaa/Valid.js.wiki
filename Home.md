@@ -14,7 +14,7 @@ Valid.js は JavaScript に不足しているこれらの機能を提供しま�
 - JSON の構造と型を検証する ( [Valid.json](Valid#validjson) )
 - スタックトレースをダンプする ( [Valid.stack](Valid#validstack) )
 
-[サポートしている型の一覧](./SupportTypes) も参照してください。
+[サポートしている型の一覧](./SupportedTypes) も参照してください。
 
 WebModule には Valid.js がデフォルトで組み込まれており、WebModule でも Valid.js の機能を利用可能です。  
 (WebModule 動作環境では `Valid.type()` ではなく `$type()` でアクセスします)。
