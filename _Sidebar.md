@@ -1,4 +1,4 @@
 [Spec](Home)
 
 - [API](Valid)
-- [SupportTypes](SupportTypes)
+- [SupportedTypes](SupportedTypes)
