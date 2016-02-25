@@ -1,12 +1,14 @@
 
 ## API
 
-- [Valid.valid](#validvalid) - false を与えると例外を発生させます
-- [Valid.type](#validtype) - 
-- [Valid.keys](#validkeys)
-- [Valid.values](#validvalues)
-- [Valid.some](#validsome)
-- [Valid.json](#validjson)
+- [Valid.valid](#validvalid) - 例外を発生させます
+- [Valid.args](#validargs) - 自動的にバリデーションコードを生成し引数を評価します
+- [Valid.type](#validtype) - 型の一致を検査します
+- [Valid.keys](#validkeys) - 引数で与えられた Object/Array の key の値が想定通りか検査します
+- [Valid.values](#validvalues) - 引数で与えられた Object/Array の value の値が想定通りか検査します
+- [Valid.some](#validsome) - 引数で与えられた文字列が想定通りか検査します
+- [Valid.json](#validjson) - 引数で与えられたJSONの構造と型が想定通りか検査します
+- [Valid.stack](#validstack) - コールスタックの不要部分をカットした状態でダンプします
 
 ## Valid
 
@@ -150,10 +152,12 @@ $values(null,  "foo|bar"       ); // -> true
 
 ## Valid.json
 
-Valid.json(**data**:JSONObject, **validate**:JSONObject):Boolean は、**data** と **validate** を比較し、階層構造と型が一致する場合に true を返します。
+Valid.json(**data**:JSONObject, **validate**:JSONObject):Boolean は、**data** と **validate** を比較し、構造と型が一致する場合に true を返します。
 
-**data** と同じ階層構造で同じ型を持つダミーの JSON Object を **validate** に指定します。  
-値が一致しているかどうかは検査しません。
+**data** と同じ構造で同じ型を持つダミーの JSON Object を **validate** に指定します。  
+
+この関数は、階層構造と型のチェックを行いますが、値が一致しているかどうかは検査しません。
+
 
 ```js
 var data = {
@@ -199,8 +203,9 @@ Valid.json(data, validate); // -> true
 
 ## Valid.stack
 
-Valid.stack(message:String = "", depth:Integer = 3):String は、スタックトレースを生成し、depth 分の行をカットした文字列を返します。
-message を指定すると、文字列の先頭行に設定します。
+Valid.stack(**message**:String = "", **depth**:Integer = 3):String は、コールスタックを生成し、depth 分の行をカットした文字列を返します。
+
+- **message** を先頭行に出力します。
 
 ```js
 Valid.stack("Hello callstack");
