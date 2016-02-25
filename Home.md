@@ -1,9 +1,9 @@
 JavaScript には静的な型チェックと Assertion がありません。  
 (Assertion とは、プログラマーが「この場合はこうあるべき」と考えている内容をコードで表明したものです。プログラムの矛盾やバグをコンパイル時や実行時に検出する目的で使われます)
   
-Valid.js は JavaScript に不足している型チェック(Assertion) と便利な機能( [Valid.type][], [Valid.keys][], [Valid.values][], [Valid.json][], [Valid.stack][] )を提供します。
+Valid.js は JavaScript に不足している型チェック(Assertion) と便利な機能( [Valid.type](Valid#validtype), [Valid.keys](Valid#validkeys), [Valid.values](Valid#validvalues), [Valid.json](Valid#validjson), [Valid.stack](Valid#validstack) )を提供します。
 
-[サポートしている型の一覧](./types) も参照してください。
+[サポートしている型の一覧](./SupportTypes) も参照してください。
 
 ## リリース環境への対応
 
@@ -15,7 +15,7 @@ WebModule を使うと、リリースビルドから Assertion を取り除く�
 
 リリースビルドから Assertion コードを取り除くには以下のようにします。
 
-WebModule ([Minify.js][]) には、`{@dev ... }@dev`, `{@debug ... }@debug`, `{@assert ... }@assert` で囲われたコードブロックをビルド時に自動的に削除する機能(プリプロセス)があります。Valid.js もこれを利用しコードを取り除きます。
+WebModule には、`{@dev ... }@dev`, `{@debug ... }@debug`, `{@assert ... }@assert` で囲われたコードブロックをビルド時に自動的に削除する機能(プリプロセス)があります。Valid.js でもこれを使ってコードを取り除きます。
 
 ```js
 //{@assert
